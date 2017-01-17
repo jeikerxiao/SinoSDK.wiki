@@ -139,7 +139,6 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 #define SC_RV_E1 0x01 //E1错误
 #define SC_RV_E2 0x02 //E2错误
 #define SC_RV_E3 0x03 //E3错误
-#define SC_RV_E6 0x06 //E6错误
 #define SC_RV_HI 0x04 //HI错误，测试结果过高
 #define SC_RV_LO 0x05 //LO错误，测试结果过低
 
@@ -179,11 +178,11 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 连接Sinocare设备，扫描后连接设备：
 
 ````objc
-/*!
+/**
  连接sinocare设备，扫描后连接设备
- @param peripheral 选中的设备
+ @param  peripheral 选中的设备
  @return 接口是否可用，SC_RV_OK或者SC_RV_CUSTOM_VERIFY，注意该返回值并不是连接是否成功的结果
- @see BleDidConnected:peripheal:
+ @see    BleDidConnected:peripheal:
 
  */
 - (NSInteger)connectedWithDevice:(CBPeripheral *)peripheral;
@@ -192,12 +191,11 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 连接sinocare设备,使用uuid直连:
 
 ````objc
-/*!
+/**
  连接sinocare设备,使用uuid直连
- @param uuid uuid字符串
+ @param  uuid uuid字符串
  @return 接口是否可用，SC_RV_OK或者SC_RV_CUSTOM_VERIFY，注意该返回值并不是连接是否成功的结果
- @see BleDidConnected:peripheal:
-
+ @see    BleDidConnected:peripheal:
  */
 - (NSInteger)connectedWithString:(NSString *)uuid;
 ````
@@ -207,9 +205,9 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 SinoSDK主动断开与设备的连接：
 
 ```objc
-/*!
+/**
  断开蓝牙连接
- @return 接口是否可用，SC_RV_OK或者SC_RV_CUSTOM_VERIFY，注意该返回值并不是断开成功与否的返回值
+ @return 接口是否可用，SC_RV_OK或者SC_RV_CUSTOM_VERIFY，注意该返回值并不是断开成功与否的返回值。
  */
 - (NSInteger)disConnected;
 ```
@@ -217,23 +215,24 @@ SinoSDK主动断开与设备的连接：
 ##5.5 读当前血糖数据
 
 ```objc
-/*!
+/**
  读当前结果
- @param block 出参，参数1：rv 表示返回值 参数2：bloodSuger 血糖对象
+ @param block 出参，参数1：rv 表示返回值 
+                   参数2：bloodSuger 血糖对象
  */
 - (void)readCurrentData:(void(^)(NSInteger rv, SCBloodSugerModel *bloodSuger))block;
-
 ```
 
 
 ##5.6 读历史血糖数据
 
 ```objc
-/*!
+/**
  读历史数据，分包读取，当finish为YES时表示读完
- @param block 出参，参数1：rv 表示返回值 参数2：bloodSugers 血糖对象数组 参数3：是否读完
+ @param block 出参，参数1：rv 表示返回值 
+                   参数2：bloodSugers 血糖对象数组 
+                   参数3：是否读完
  */
-
 - (void)readHistoryData:(void(^)(NSInteger rv, NSArray<SCBloodSugerModel *> *bloodSugers, BOOL finished))block;
 ```
 
@@ -241,24 +240,21 @@ SinoSDK主动断开与设备的连接：
 ##5.7 清空血糖仪中的历史血糖数据
 
 ```objc
-/*!
+/**
  清空历史数据
  @param block 出参，rv 表示返回值
-
  */
 - (void)clearHistoryData:(void(^)(NSInteger rv))block;
-
 ```
-
 
 ##5.8 设置血糖仪校正码
 
 ```objc
 /**
  设置校正码
+ @param block 出参，rv 表示返回值
  */
 - (void)setAdjustmentCode:(NSInteger)code block:(void(^)(NSInteger rv))block;
-
 ```
 
 
@@ -267,6 +263,7 @@ SinoSDK主动断开与设备的连接：
 ```objc
 /**
  矫正时间，矫正到分钟
+ @param block 出参，rv 表示返回值
  */
 - (void)setTimeWithDate:(NSDate *)date block:(void(^)(NSInteger rv))block;
 ```
@@ -274,7 +271,7 @@ SinoSDK主动断开与设备的连接：
 ##5.11 静态库状态发生变化
 
 ```objc
-/*!
+/**
  静态库状态发生变化
  */
 - (void)BleDidUpdateState:(SC_BLE_STATUS)bleStatus;
@@ -284,9 +281,9 @@ SinoSDK主动断开与设备的连接：
 ##5.12 仪器主动返回错误码
 
 ```objc
-/*!
+/**
  仪器返回错误码
- @param rv 为该文档2-2.3中的错误码
+ @param rv 为该文档的错误码
  */
 - (void)didReturnValue:(NSInteger)rv;
 ```
@@ -295,8 +292,8 @@ SinoSDK主动断开与设备的连接：
 ##5.13 仪器主动返回状态
 
 ```objc
-/*!
- 仪器主动返回状态码，eg.滴血符号闪烁/正在测试...
+/**
+ 仪器主动返回状态码。eg.滴血符号闪烁/正在测试...
  */
 - (void)didRecieveDeviceStatus:(SC_DEVICE_STATUS)status;
 ```
@@ -305,8 +302,8 @@ SinoSDK主动断开与设备的连接：
 ##5.14 仪器主动返回测试结果
 
 ```objc
-/*!
- 仪器主动返回状态码，eg.滴血符号闪烁/正在测试...
+/**
+ 仪器主动返回状态码。eg.滴血符号闪烁/正在测试...
  */
 - (void)didRecieveDeviceStatus:(SC_DEVICE_STATUS)status;
 ```
