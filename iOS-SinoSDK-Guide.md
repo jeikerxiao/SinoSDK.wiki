@@ -100,7 +100,7 @@ pod 'SinoSDK','~> 2.0.0'
 ````
 
 
-#4. 错误码和状态码
+#4. 血糖仪的错误码和状态码
 
 ##4.1 与Sinocare设备通讯状态的枚举
 
@@ -113,7 +113,7 @@ typedef NS_ENUM(NSInteger, SC_DEVICE_STATUS){
 ```
 
 
-##4.2 静态库状态发生改变的枚举
+##4.2 蓝牙状态发生改变的枚举
 
 蓝牙状态发生变化的类型枚举
 
@@ -132,7 +132,7 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 ````
 
 
-##4.3 错误码
+##4.3 SinoSDK错误码
 
 ````objc
 #define SC_RV_OK 0x00 //正确
@@ -157,15 +157,15 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 - (void)setAccessKey:(NSString *)accessKey secretKey:(NSString *)secretKey;
 ```
 
-##5.2 搜索设备
+##5.2 搜索血糖仪设备
 
-开始扫描设备：
+开始扫描血糖仪设备：
 
 ```objc
 - (NSInteger)scan:(NSTimeInterval)sec;
 ```
 
-停止扫描设备：
+停止扫描血糖仪设备：
 
 ```objc
 - (void)stopScan;
@@ -173,13 +173,13 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 
 
 
-##5.3 连接设备
+##5.3 连接血糖仪设备
 
-连接Sinocare设备，扫描后连接设备：
+连接血糖仪设备，扫描后连接血糖仪设备：
 
 ````objc
 /**
- 连接sinocare设备，扫描后连接设备
+ 连接血糖仪设备，扫描后连接血糖仪设备
  @param  peripheral 选中的设备
  @return 接口是否可用，SC_RV_OK或者SC_RV_CUSTOM_VERIFY，注意该返回值并不是连接是否成功的结果
  @see    BleDidConnected:peripheal:
@@ -188,11 +188,11 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 - (NSInteger)connectedWithDevice:(CBPeripheral *)peripheral;
 ````
 
-连接sinocare设备,使用uuid直连:
+连接血糖仪设备,使用uuid直连:
 
 ````objc
 /**
- 连接sinocare设备,使用uuid直连
+ 连接血糖仪设备,使用uuid直连
  @param  uuid uuid字符串
  @return 接口是否可用，SC_RV_OK或者SC_RV_CUSTOM_VERIFY，注意该返回值并不是连接是否成功的结果
  @see    BleDidConnected:peripheal:
@@ -200,9 +200,9 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 - (NSInteger)connectedWithString:(NSString *)uuid;
 ````
 
-##5.4 断开与设备的连接
+##5.4 断开与血糖仪设备的连接
 
-SinoSDK主动断开与设备的连接：
+SinoSDK主动断开与血糖仪设备的连接：
 
 ```objc
 /**
@@ -212,7 +212,7 @@ SinoSDK主动断开与设备的连接：
 - (NSInteger)disConnected;
 ```
 
-##5.5 读当前血糖数据
+##5.5 读当前血糖仪的血糖数据
 
 ```objc
 /**
@@ -224,7 +224,7 @@ SinoSDK主动断开与设备的连接：
 ```
 
 
-##5.6 读历史血糖数据
+##5.6 读血糖仪历史血糖数据
 
 ```objc
 /**
@@ -237,7 +237,7 @@ SinoSDK主动断开与设备的连接：
 ```
 
 
-##5.7 清空血糖仪中的历史血糖数据
+##5.7 清空血糖仪的历史血糖数据
 
 ```objc
 /**
@@ -249,6 +249,9 @@ SinoSDK主动断开与设备的连接：
 
 ##5.8 设置血糖仪校正码
 
+设置血糖仪校正码，只在要可调码血糖仪才设置有效。
+免调码血糖仪设置无效。
+
 ```objc
 /**
  设置校正码
@@ -258,7 +261,7 @@ SinoSDK主动断开与设备的连接：
 ```
 
 
-##5.9 设置血糖仪时间
+##5.9 设置血糖仪的时间
 
 ```objc
 /**
@@ -268,42 +271,42 @@ SinoSDK主动断开与设备的连接：
 - (void)setTimeWithDate:(NSDate *)date block:(void(^)(NSInteger rv))block;
 ```
 
-##5.11 静态库状态发生变化
+##5.11 SinoSDK状态发生变化
 
 ```objc
 /**
- 静态库状态发生变化
+ SinoSDK状态发生变化
  */
 - (void)BleDidUpdateState:(SC_BLE_STATUS)bleStatus;
 ```
 
 
-##5.12 仪器主动返回错误码
+##5.12 血糖仪主动返回错误码
 
 ```objc
 /**
- 仪器返回错误码
+ 血糖仪返回错误码
  @param rv 为该文档的错误码
  */
 - (void)didReturnValue:(NSInteger)rv;
 ```
 
 
-##5.13 仪器主动返回状态
+##5.13 血糖仪主动返回状态
 
 ```objc
 /**
- 仪器主动返回状态码。eg.滴血符号闪烁/正在测试...
+ 血糖仪主动返回状态码。eg.滴血符号闪烁/正在测试...
  */
 - (void)didRecieveDeviceStatus:(SC_DEVICE_STATUS)status;
 ```
 
 
-##5.14 仪器主动返回测试结果
+##5.14 血糖仪主动返回测试结果
 
 ```objc
 /**
- 仪器主动返回状态码。eg.滴血符号闪烁/正在测试...
+ 血糖仪主动返回状态码。eg.滴血符号闪烁/正在测试...
  */
 - (void)didRecieveDeviceStatus:(SC_DEVICE_STATUS)status;
 ```
