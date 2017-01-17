@@ -20,13 +20,13 @@ SinoSDK 支持蓝牙4.0以上蓝牙。
 
 ##2.1.设置代理和数据源
 
-```
+```objc
 @interface MainViewController ()<SCBLEInterfaceDelegate, SCBLEInterfaceDataSource>
 ```
 
 ##2.2.初始化SDK配置
 
-```
+```objc
 - (void)initSinoSDK {
     
     [SCBleInterface sharedInterface].delegate = self;
@@ -49,13 +49,13 @@ SinoSDK 支持蓝牙4.0以上蓝牙。
 
 ##2.3.扫描
 
-```
+```objc
 NSInteger rv = [[SCBleInterface sharedInterface] scan:8];
 ```
 
 ##2.4.连接
 
-```
+```objc
 NSInteger rv = [[SCBleInterface sharedInterface] connectedWithDevice:peripheral];
 ```
 
@@ -71,13 +71,13 @@ NSInteger rv = [[SCBleInterface sharedInterface] connectedWithDevice:peripheral]
 
 ###1.添加下面一条语句到Podfile
 
-```
+```ruby
 pod 'SinoSDK','~> 2.0.0'
 ```
 
 ###2.导入.h文件
 
-```
+```objc
 #import "SinoSDK/SinoSDK.h"
 ```
 
@@ -95,7 +95,7 @@ pod 'SinoSDK','~> 2.0.0'
 
 ###3.导入.h文件
 
-````
+````objc
 #import "SinoSDK/SinoSDK.h"
 ````
 
@@ -104,7 +104,7 @@ pod 'SinoSDK','~> 2.0.0'
 
 ##4.1 与Sinocare设备通讯状态的枚举
 
-```
+```objc
 typedef NS_ENUM(NSInteger, SC_DEVICE_STATUS){
     SC_DEVICE_STATUS_FLASH = 1, //滴血灯闪烁
     SC_DEVICE_STATUS_BEGIN_TEST,//滴血完成开始测试
@@ -117,7 +117,7 @@ typedef NS_ENUM(NSInteger, SC_DEVICE_STATUS){
 
 蓝牙状态发生变化的类型枚举
 
-````
+````objc
 typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
     SC_BLE_STATUS_UNKNOWN,      //未知错误
     SC_BLE_STATUS_POWERON,      //蓝牙打开
@@ -134,7 +134,7 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 
 ##4.3 错误码
 
-````
+````objc
 #define SC_RV_OK 0x00 //正确
 #define SC_RV_E1 0x01 //E1错误
 #define SC_RV_E2 0x02 //E2错误
@@ -154,7 +154,7 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 
 初始化accessKey和secrectKey，在调用其他接口前确保先调用该接口，设置该值获取权限，否则无法调用其他接口。
 
-```
+```objc
 - (void)setAccessKey:(NSString *)accessKey secretKey:(NSString *)secretKey;
 ```
 
@@ -162,13 +162,13 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 
 开始扫描设备：
 
-```
+```objc
 - (NSInteger)scan:(NSTimeInterval)sec;
 ```
 
 停止扫描设备：
 
-```
+```objc
 - (void)stopScan;
 ```
 
@@ -178,7 +178,7 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 
 连接Sinocare设备，扫描后连接设备：
 
-````
+````objc
 /*!
  连接sinocare设备，扫描后连接设备
  @param peripheral 选中的设备
@@ -191,7 +191,7 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 
 连接sinocare设备,使用uuid直连:
 
-````
+````objc
 /*!
  连接sinocare设备,使用uuid直连
  @param uuid uuid字符串
@@ -206,7 +206,7 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 
 SinoSDK主动断开与设备的连接：
 
-```
+```objc
 /*!
  断开蓝牙连接
  @return 接口是否可用，SC_RV_OK或者SC_RV_CUSTOM_VERIFY，注意该返回值并不是断开成功与否的返回值
@@ -216,7 +216,7 @@ SinoSDK主动断开与设备的连接：
 
 ##5.5 读当前血糖数据
 
-```
+```objc
 /*!
  读当前结果
  @param block 出参，参数1：rv 表示返回值 参数2：bloodSuger 血糖对象
@@ -228,7 +228,7 @@ SinoSDK主动断开与设备的连接：
 
 ##5.6 读历史血糖数据
 
-```
+```objc
 /*!
  读历史数据，分包读取，当finish为YES时表示读完
  @param block 出参，参数1：rv 表示返回值 参数2：bloodSugers 血糖对象数组 参数3：是否读完
@@ -240,7 +240,7 @@ SinoSDK主动断开与设备的连接：
 
 ##5.7 清空血糖仪中的历史血糖数据
 
-```
+```objc
 /*!
  清空历史数据
  @param block 出参，rv 表示返回值
@@ -253,7 +253,7 @@ SinoSDK主动断开与设备的连接：
 
 ##5.8 设置血糖仪校正码
 
-```
+```objc
 /**
  设置校正码
  */
@@ -264,7 +264,7 @@ SinoSDK主动断开与设备的连接：
 
 ##5.9 设置血糖仪时间
 
-```
+```objc
 /**
  矫正时间，矫正到分钟
  */
@@ -273,27 +273,40 @@ SinoSDK主动断开与设备的连接：
 
 ##5.11 静态库状态发生变化
 
-```
-
+```objc
+/*!
+ 静态库状态发生变化
+ */
+- (void)BleDidUpdateState:(SC_BLE_STATUS)bleStatus;
 ```
 
 
 ##5.12 仪器主动返回错误码
 
-```
-
+```objc
+/*!
+ 仪器返回错误码
+ @param rv 为该文档2-2.3中的错误码
+ */
+- (void)didReturnValue:(NSInteger)rv;
 ```
 
 
 ##5.13 仪器主动返回状态
 
-```
-
+```objc
+/*!
+ 仪器主动返回状态码，eg.滴血符号闪烁/正在测试...
+ */
+- (void)didRecieveDeviceStatus:(SC_DEVICE_STATUS)status;
 ```
 
 
 ##5.14 仪器主动返回测试结果
 
-```
-
+```objc
+/*!
+ 仪器主动返回状态码，eg.滴血符号闪烁/正在测试...
+ */
+- (void)didRecieveDeviceStatus:(SC_DEVICE_STATUS)status;
 ```
