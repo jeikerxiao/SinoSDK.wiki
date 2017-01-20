@@ -322,7 +322,7 @@ SinoSDK主动断开与血糖仪设备的连接：
 蓝牙状态的变化：
 
 | 编号 | SC_BLE_STATUS |  说明        |
-| --- |:----------------| :------------  |  
+| ----- |:----------------| :---------------------  |  
 | 1 |SC_BLE_STATUS_UNKNOWN  | 未知错误
 | 2 |SC_BLE_STATUS_POWERON  | 蓝牙打开
 | 3 |SC_BLE_STATUS_POWEROFF  | 蓝牙关闭
