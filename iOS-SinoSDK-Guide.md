@@ -6,6 +6,7 @@ SinoSDK 是三诺生物传感股份有限公司的蓝牙血糖仪连接的SDK。
 ##1.1 文件说明
 
 SinoSDK 主要是通过SinoSDK.framework方式进行集成。
+这是静态库的framework,在手动添加时要注意是否有冲突。
 
 ##1.2 支持iOS版本
 
@@ -15,10 +16,13 @@ SinoSDK 支持iOS7.0以上操作系统。
 ##1.3 支持蓝牙版本
 
 SinoSDK 支持蓝牙4.0以上蓝牙。
+也就是说iPhone4s以上的手机都可以（包括4s），意味着基本现在的iPhone手机都支持。
 
 #2. 使用步骤
 
 ##2.1.设置代理和数据源
+
+这里要实现SCBLEInterface的代理和数据源，这样才能进行参数设置和回调方法使用。
 
 ```objc
 @interface MainViewController ()<SCBLEInterfaceDelegate, SCBLEInterfaceDataSource>
@@ -26,6 +30,8 @@ SinoSDK 支持蓝牙4.0以上蓝牙。
 
 ##2.2.初始化SDK配置
 
+在进行SDK初始化配置时，要注意设置代理和数据源，然后注意血糖仪类型，一般都是直连版血糖仪。
+然后，就是注意设置好`accessKey`和`secretKey`，这两个Key是直接与血糖仪对应的，授权过程就是对这个进行鉴权。
 ```objc
 - (void)initSinoSDK {
     
@@ -49,11 +55,15 @@ SinoSDK 支持蓝牙4.0以上蓝牙。
 
 ##2.3.扫描
 
+扫描血糖仪设备，可以设置扫描时间，这里设置时间的单位是秒。
+
 ```objc
 NSInteger rv = [[SCBleInterface sharedInterface] scan:8];
 ```
 
 ##2.4.连接
+
+连接扫描到的设备。
 
 ```objc
 NSInteger rv = [[SCBleInterface sharedInterface] connectedWithDevice:peripheral];
@@ -67,7 +77,11 @@ NSInteger rv = [[SCBleInterface sharedInterface] connectedWithDevice:peripheral]
  
 ##2.1 使用CocoaPods安装
 
-推荐使用这种安装方式。
+推荐使用这种安装方式，不要问为什么，因为更简单、方便、快捷、省时、省力。
+
+新版本用2.0.0，如果要用旧版本 1.0.0。
+
+2.0.0版，主要增加了对新设备安+Air的支持，无它。
 
 ###1.添加下面一条语句到Podfile
 
@@ -84,9 +98,21 @@ pod 'SinoSDK','~> 2.0.0'
 ##2.2 手动安装
 不推荐。
 
+不推荐是有原因的，各种静态库有可能有冲突的，而且手动管理依赖这种事，即累又不靠谱。
+
+但这里还是提供一下，防止有特殊需求，比如石器时代的项目。
+
+像这种项目，我一般建议，一定要争取重构。
+
 ###1.添加SinoSDK.framework到工程中。
 
+设置Build Settings -> "-ObjC";
+
+如果有多个静态库的依赖，则要用"-force_load";
+
 ###2.添加下开源项目到工程中：
+
+注意版本哦。
 
 - AFNetworking v3.0.4
 - FMDB v2.6.2
@@ -104,6 +130,8 @@ pod 'SinoSDK','~> 2.0.0'
 
 ##4.1 与Sinocare设备通讯状态的枚举
 
+这里主要是血糖仪主动发出的状态命令。
+
 ```objc
 typedef NS_ENUM(NSInteger, SC_DEVICE_STATUS){
     SC_DEVICE_STATUS_FLASH = 1, //滴血灯闪烁
@@ -112,10 +140,9 @@ typedef NS_ENUM(NSInteger, SC_DEVICE_STATUS){
 };
 ```
 
-
 ##4.2 蓝牙状态发生改变的枚举
 
-蓝牙状态发生变化的类型枚举
+蓝牙状态和鉴权过程发生变化的类型枚举。
 
 ````objc
 typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
@@ -133,6 +160,30 @@ typedef NS_ENUM(NSInteger, SC_BLE_STATUS){
 
 
 ##4.3 SinoSDK错误码
+
+这里是血糖仪发出的错误
+
+            des = @"E1错误 - 血糖仪电量过低";
+            break;
+        case SC_RV_E2:
+            des = @"E2错误 - 血糖仪温度超出范围";
+            break;
+        case SC_RV_E3:
+            des = @"E3错误 - 血糖仪试条错误";
+            break;
+        case SC_RV_HI:
+            des = @"HI错误 - 测试结果值过高";
+            break;
+        case SC_RV_LO:
+            des = @"LO错误 - 测试结果值过低";
+
+| 编号 | 命令 |说明  |
+| ---|:--:| -----:|
+| 1 | E1 | 血糖仪电量过低 |
+| 2 | E2 | 血糖仪温度超出范围 |
+| 3 | E3 | 血糖仪试条错误 |
+| 4 | HI | 测试结果值过高 |
+| 5 | LO | 测试结果值过低 |
 
 ````objc
 #define SC_RV_OK 0x00 //正确
